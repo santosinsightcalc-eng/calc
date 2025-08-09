@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora Tirzepatida - Octalab</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            padding: 30px;
+        }
+
+        .calculator-section {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+
+        .section-title {
+            color: #2c3e50;
+            font-size: 1.4rem;
+            margin-bottom: 20px;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #34495e;
+            font-weight: 500;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #3498db;
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(52, 152, 219, 0.3);
+        }
+
+        .result-card {
+            background: linear-gradient(135deg, #27ae60 0%, #229954 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 12px;
+            margin-top: 20px;
+            box-shadow: 0 5px 15px rgba(39, 174, 96, 0.3);
+        }
+
+        .result-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .result-item {
+            background: rgba(255,255,255,0.1);
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .clinical-info {
+            grid-column: 1 / -1;
+            background: #fff3cd;
+            border: 2px solid #ffeaa7;
+            border-radius: 15px;
+            padding: 25px;
+            margin-top: 20px;
+        }
+
+        .clinical-info h3 {
+            color: #856404;
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+
+        .info-section {
+            margin-bottom: 20px;
+        }
+
+        .info-section h4 {
+            color: #6c757d;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+
+        .info-section ul {
+            list-style-type: none;
+            padding-left: 0;
+        }
+
+        .info-section li {
+            background: white;
+            padding: 10px;
+            margin-bottom: 8px;
+            border-radius: 6px;
+            border-left: 4px solid #3498db;
+        }
+
+        .warning {
+            background: #f8d7da;
+            border: 2px solid #f5c6cb;
+            color: #721c24;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+        }
+
+        .warning strong {
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+                gap: 20px;
+                padding: 20px;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .clinical-info {
+                grid-column: 1;
+            }
+        }
+
+        .dose-schedule {
+            background: #e8f4fd;
+            border: 2px solid #bee5eb;
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 15px;
+        }
+
+        .dose-schedule h4 {
+            color: #0c5460;
+            margin-bottom: 10px;
+        }
+
+        .schedule-item {
+            background: white;
+            padding: 8px 12px;
+            margin: 5px 0;
+            border-radius: 5px;
+            border-left: 3px solid #17a2b8;
+            color: #333333;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🧮 Calculadora Tirzepatida</h1>
+            <p>Octalab - Cálculo de Dosagens e Orientações Clínicas</p>
+        </div>
+
+        <div class="main-content">
+            <!-- Calculadora de Dosagem -->
+            <div class="calculator-section">
+                <h2 class="section-title">📊 Calculadora de Dosagem</h2>
+                
+                <div class="form-group">
+                    <label for="vial-concentration">Concentração do Frasco (mg):</label>
+                    <select id="vial-concentration">
+                        <option value="5">5 mg</option>
+                        <option value="10">10 mg</option>
+                        <option value="15">15 mg</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="diluent-volume">Volume do Diluente (mL):</label>
+                    <input type="number" id="diluent-volume" value="1.0" step="0.1" min="0.5" max="3.0">
+                </div>
+
+                <div class="form-group">
+                    <label for="desired-dose">Dose Desejada (mg):</label>
+                    <select id="desired-dose">
+                        <option value="2.5">2,5 mg (inicial)</option>
+                        <option value="5">5 mg</option>
+                        <option value="7.5">7,5 mg</option>
+                        <option value="10">10 mg</option>
+                        <option value="12.5">12,5 mg</option>
+                        <option value="15">15 mg (máxima)</option>
+                    </select>
+                </div>
+
+                <button class="btn" onclick="calculateDose()">🧪 Calcular Volume</button>
+
+                <div id="dose-result"></div>
+            </div>
+
+            <!-- Protocolo de Titulação -->
+            <div class="calculator-section">
+                <h2 class="section-title">📈 Protocolo de Titulação</h2>
+                
+                <div class="form-group">
+                    <label for="patient-weight">Peso do Paciente (kg):</label>
+                    <input type="number" id="patient-weight" placeholder="Ex: 85" min="40" max="200">
+                </div>
+
+                <div class="form-group">
+                    <label for="diabetes-type">Indicação:</label>
+                    <select id="diabetes-type">
+                        <option value="dm2">Diabetes Mellitus Tipo 2</option>
+                        <option value="obesity">Obesidade/Sobrepeso</option>
+                        <option value="both">DM2 + Obesidade</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="current-week">Semana Atual do Tratamento:</label>
+                    <select id="current-week">
+                        <option value="1-4">Semanas 1-4 (Inicial)</option>
+                        <option value="5-8">Semanas 5-8</option>
+                        <option value="9-12">Semanas 9-12</option>
+                        <option value="13-16">Semanas 13-16</option>
+                        <option value="17+">Semana 17+ (Manutenção)</option>
+                    </select>
+                </div>
+
+                <button class="btn" onclick="generateProtocol()">📋 Gerar Protocolo</button>
+
+                <div id="protocol-result"></div>
+            </div>
+
+            <!-- Informações Clínicas -->
+            <div class="clinical-info">
+                <h3>ℹ️ Informações Clínicas - Tirzepatida</h3>
+                
+                <div class="info-section">
+                    <h4>📌 Indicações On-Label (FDA/ANVISA):</h4>
+                    <ul>
+                        <li><strong>Diabetes Mellitus Tipo 2:</strong> Adultos com controle glicêmico inadequado</li>
+                        <li><strong>Obesidade/Sobrepeso:</strong> IMC ≥30 ou IMC ≥27 com comorbidades</li>
+                        <li><strong>Redução de Risco Cardiovascular:</strong> Em pacientes com DM2 estabelecido</li>
+                    </ul>
+                </div>
+
+                <div class="info-section">
+                    <h4>⚠️ Contraindicações:</h4>
+                    <ul>
+                        <li>Histórico pessoal/familiar de carcinoma medular de tireoide</li>
+                        <li>Síndrome de Neoplasia Endócrina Múltipla tipo 2 (MEN 2)</li>
+                        <li>Pancreatite aguda prévia</li>
+                        <li>Gravidez e amamentação</li>
+                    </ul>
+                </div>
+
+                <div class="info-section">
+                    <h4>🔬 Mecanismo de Ação:</h4>
+                    <ul>
+                        <li>Agonista duplo dos receptores GLP-1 e GIP</li>
+                        <li>Retarda o esvaziamento gástrico</li>
+                        <li>Aumenta a secreção de insulina glicose-dependente</li>
+                        <li>Suprime a secreção de glucagon</li>
+                        <li>Promove saciedade central</li>
+                    </ul>
+                </div>
+
+                <div class="warning">
+                    <strong>⚠️ AVISO IMPORTANTE:</strong>
+                    Esta calculadora é apenas para fins educacionais. Sempre consulte as diretrizes médicas atualizadas e a bula do medicamento. O uso de tirzepatida deve ser prescrito e monitorado por profissional médico qualificado.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function calculateDose() {
+            const vialConcentration = parseFloat(document.getElementById('vial-concentration').value);
+            const diluentVolume = parseFloat(document.getElementById('diluent-volume').value);
+            const desiredDose = parseFloat(document.getElementById('desired-dose').value);
+
+            // Concentração final após diluição (mg/mL)
+            const finalConcentration = vialConcentration / diluentVolume;
+            
+            // Volume necessário para a dose desejada (mL)
+            const volumeToInject = desiredDose / finalConcentration;
+            
+            // Volume em unidades da seringa (se usar seringa de insulina)
+            const volumeInUnits = volumeToInject * 100; // Para seringa de 1mL = 100 unidades
+
+            // Quantas doses no frasco
+            const dosesPerVial = vialConcentration / desiredDose;
+
+            const resultHTML = `
+                <div class="result-card">
+                    <div class="result-title">📊 Resultado do Cálculo</div>
+                    <div class="result-item">
+                        <span>Volume a Injetar:</span>
+                        <strong>${volumeToInject.toFixed(2)} mL</strong>
+                    </div>
+                    <div class="result-item">
+                        <span>Em Unidades (seringa 1mL):</span>
+                        <strong>${volumeInUnits.toFixed(0)} unidades</strong>
+                    </div>
+                    <div class="result-item">
+                        <span>Concentração Final:</span>
+                        <strong>${finalConcentration.toFixed(1)} mg/mL</strong>
+                    </div>
+                    <div class="result-item">
+                        <span>Doses por Frasco:</span>
+                        <strong>${Math.floor(dosesPerVial)} doses</strong>
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('dose-result').innerHTML = resultHTML;
+        }
+
+        function generateProtocol() {
+            const weight = parseFloat(document.getElementById('patient-weight').value);
+            const indication = document.getElementById('diabetes-type').value;
+            const currentWeek = document.getElementById('current-week').value;
+
+            let protocolHTML = `
+                <div class="result-card">
+                    <div class="result-title">📋 Protocolo de Titulação</div>
+            `;
+
+            // Informações do paciente
+            if (weight) {
+                const bmi = "Calcular IMC com altura fornecida";
+                protocolHTML += `
+                    <div class="result-item">
+                        <span>Peso:</span>
+                        <strong>${weight} kg</strong>
+                    </div>
+                `;
+            }
+
+            protocolHTML += `
+                <div class="result-item">
+                    <span>Indicação:</span>
+                    <strong>${getIndicationText(indication)}</strong>
+                </div>
+            `;
+
+            // Protocolo de titulação
+            protocolHTML += `
+                <div class="dose-schedule">
+                    <h4>📅 Cronograma de Titulação:</h4>
+                    <div class="schedule-item"><strong>Semanas 1-4:</strong> 2,5 mg uma vez por semana</div>
+                    <div class="schedule-item"><strong>Semanas 5-8:</strong> 5 mg uma vez por semana</div>
+                    <div class="schedule-item"><strong>Semanas 9-12:</strong> 7,5 mg uma vez por semana</div>
+                    <div class="schedule-item"><strong>Semanas 13-16:</strong> 10 mg uma vez por semana</div>
+                    <div class="schedule-item"><strong>Semanas 17-20:</strong> 12,5 mg uma vez por semana</div>
+                    <div class="schedule-item"><strong>Semana 21+:</strong> 15 mg uma vez por semana (máxima)</div>
+                </div>
+            `;
+
+            // Recomendações específicas
+            protocolHTML += `
+                <div style="margin-top: 15px; padding: 15px; background: rgba(255,255,255,0.2); border-radius: 8px; border: 1px solid rgba(255,255,255,0.3);">
+                    <h4 style="color: #ffffff; margin-bottom: 10px;">🎯 Dose Atual Recomendada:</h4>
+                    <p style="color: #ffffff; font-weight: bold; font-size: 1.1rem;">${getCurrentDoseRecommendation(currentWeek)}</p>
+                </div>
+            `;
+
+            // Orientações gerais
+            protocolHTML += `
+                <div style="margin-top: 15px; padding: 15px; background: rgba(255,255,255,0.2); border-radius: 8px; border: 1px solid rgba(255,255,255,0.3);">
+                    <h4 style="color: #ffffff; margin-bottom: 10px;">📝 Orientações Gerais:</h4>
+                    <ul style="list-style: none; padding: 0; margin: 0;">
+                        <li style="color: #ffffff; padding: 5px 0; font-weight: 500;">• Aplicar sempre no mesmo dia da semana</li>
+                        <li style="color: #ffffff; padding: 5px 0; font-weight: 500;">• Rodar locais de aplicação (coxa, abdome, braço)</li>
+                        <li style="color: #ffffff; padding: 5px 0; font-weight: 500;">• Monitorar glicemia se diabético</li>
+                        <li style="color: #ffffff; padding: 5px 0; font-weight: 500;">• Avaliar tolerabilidade gastrointestinal</li>
+                        <li style="color: #ffffff; padding: 5px 0; font-weight: 500;">• Retorno em 4 semanas para titulação</li>
+                    </ul>
+                </div>
+            `;
+
+            protocolHTML += `</div>`;
+
+            document.getElementById('protocol-result').innerHTML = protocolHTML;
+        }
+
+        function getIndicationText(indication) {
+            switch(indication) {
+                case 'dm2': return 'Diabetes Mellitus Tipo 2';
+                case 'obesity': return 'Obesidade/Controle de Peso';
+                case 'both': return 'DM2 + Obesidade';
+                default: return 'Não especificado';
+            }
+        }
+
+        function getCurrentDoseRecommendation(week) {
+            switch(week) {
+                case '1-4': return '2,5 mg/semana - Dose inicial para adaptação';
+                case '5-8': return '5 mg/semana - Primeira titulação';
+                case '9-12': return '7,5 mg/semana - Segunda titulação';
+                case '13-16': return '10 mg/semana - Terceira titulação';
+                case '17+': return '12,5-15 mg/semana - Dose de manutenção';
+                default: return 'Consultar protocolo médico';
+            }
+        }
+
+        // Calcular automaticamente ao carregar
+        window.onload = function() {
+            calculateDose();
+        }
+    </script>
+</body>
+</html>
